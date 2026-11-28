@@ -4,25 +4,21 @@ import {
   LinkedinIcon,
   XIcon,
   WhatsAppIcon,
-  MailIcon,
-  SunIcon,
-  MoonIcon,
   MenuIcon,
   CloseIcon,
+  MailIcon,
+  ArrowRightIcon,
 } from "@/components/common/Icons";
 
-export function Navbar({ name, links, theme, toggleTheme }) {
-  const isDark = theme === "dark";
+export function Navbar({ name, links }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Close mobile drawer on route hash change
   useEffect(() => {
     const handleHash = () => setMobileMenuOpen(false);
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  // Lock body scroll when mobile menu is open, handle ESC key
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const handleKey = (e) => {
@@ -45,21 +41,21 @@ export function Navbar({ name, links, theme, toggleTheme }) {
     <header className="navbar">
       <div className="wrapper navbar-content">
         <a href="#" className="logo" aria-label="Home" onClick={handleNavClick}>
+          <span className="logo-symbol">YT</span>
           <span className="logo-text">{name}</span>
-          <span className="logo-dot" />
         </a>
 
         {/* Desktop Navigation Links */}
         <nav className="nav-links" aria-label="Page Sections">
-          <a href="#about" className="nav-link">About</a>
-          <a href="#skills" className="nav-link">Skills</a>
-          <a href="#apps" className="nav-link">Projects</a>
-          <a href="#experience" className="nav-link">Experience</a>
+          <a href="#services" className="nav-link">Services</a>
+          <a href="#work" className="nav-link">Portfolio</a>
+          <a href="#skills" className="nav-link">Stack</a>
+          <a href="#process" className="nav-link">Process</a>
           <a href="#contact" className="nav-link">Contact</a>
         </nav>
 
         <div className="nav-right">
-          {/* Desktop Only Social Nav Icons */}
+          {/* Social Nav Icons */}
           <div className="social-nav">
             {links?.github && (
               <a
@@ -101,44 +97,25 @@ export function Navbar({ name, links, theme, toggleTheme }) {
                 rel="noreferrer"
                 aria-label="WhatsApp"
                 className="social-btn"
+                title="Chat on WhatsApp"
               >
-                <WhatsAppIcon size={17} />
-              </a>
-            )}
-            {links?.gmail && (
-              <a
-                href={links.gmail}
-                aria-label="Email"
-                className="social-btn"
-              >
-                <MailIcon size={17} />
+                <WhatsAppIcon size={16} />
               </a>
             )}
           </div>
 
-          {/* Theme Toggle Button */}
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
-          >
-            {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
-          </button>
-
-          {/* Hire Me CTA Button */}
-          <a href="#contact" className="nav-cta-btn" onClick={handleNavClick}>
-            Hire Me
+          {/* KR Studio Royal Indigo Pill Button */}
+          <a href="#contact" className="nav-cta-btn">
+            <span>Contact</span>
           </a>
 
-          {/* Mobile & Tablet Hamburger Toggle */}
+          {/* Mobile Hamburger Button */}
           <button
             type="button"
             className={`mobile-menu-btn ${mobileMenuOpen ? "active" : ""}`}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
           </button>
@@ -152,37 +129,47 @@ export function Navbar({ name, links, theme, toggleTheme }) {
         aria-hidden="true"
       />
 
-      {/* Mobile & Tablet Navigation Drawer */}
+      {/* Mobile Drawer Navigation */}
       <nav
         className={`mobile-nav-drawer ${mobileMenuOpen ? "open" : ""}`}
         aria-label="Mobile Navigation"
+        aria-hidden={!mobileMenuOpen}
       >
         <div className="mobile-nav-inner">
           <div className="mobile-nav-links">
-            <a href="#about" className="mobile-nav-link" onClick={handleNavClick}>
+            <a href="#services" className="mobile-nav-link" onClick={handleNavClick}>
               <span className="mobile-nav-num">01</span>
-              <span className="mobile-nav-label">About</span>
+              <span className="mobile-nav-label">Services</span>
+            </a>
+            <a href="#work" className="mobile-nav-link" onClick={handleNavClick}>
+              <span className="mobile-nav-num">02</span>
+              <span className="mobile-nav-label">Portfolio</span>
             </a>
             <a href="#skills" className="mobile-nav-link" onClick={handleNavClick}>
-              <span className="mobile-nav-num">02</span>
-              <span className="mobile-nav-label">Skills &amp; Stack</span>
-            </a>
-            <a href="#apps" className="mobile-nav-link" onClick={handleNavClick}>
               <span className="mobile-nav-num">03</span>
-              <span className="mobile-nav-label">Production Apps</span>
+              <span className="mobile-nav-label">Stack</span>
             </a>
-            <a href="#experience" className="mobile-nav-link" onClick={handleNavClick}>
+            <a href="#process" className="mobile-nav-link" onClick={handleNavClick}>
               <span className="mobile-nav-num">04</span>
-              <span className="mobile-nav-label">Experience</span>
+              <span className="mobile-nav-label">Process</span>
             </a>
             <a href="#contact" className="mobile-nav-link" onClick={handleNavClick}>
               <span className="mobile-nav-num">05</span>
-              <span className="mobile-nav-label">Get in Touch</span>
+              <span className="mobile-nav-label">Contact</span>
             </a>
           </div>
 
           <div className="mobile-nav-footer">
-            <span className="mobile-socials-label">Connect Directly</span>
+            <a
+              href="#contact"
+              className="btn-kr-primary"
+              onClick={handleNavClick}
+              style={{ width: "100%", textAlign: "center", marginBottom: "12px" }}
+            >
+              <span>Contact Yash</span>
+              <ArrowRightIcon size={15} />
+            </a>
+
             <div className="mobile-social-nav">
               {links?.github && (
                 <a
@@ -204,17 +191,6 @@ export function Navbar({ name, links, theme, toggleTheme }) {
                   className="social-btn"
                 >
                   <LinkedinIcon size={18} />
-                </a>
-              )}
-              {links?.x && (
-                <a
-                  href={links.x}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="X (Twitter)"
-                  className="social-btn"
-                >
-                  <XIcon size={16} />
                 </a>
               )}
               {links?.whatsapp && (
@@ -244,4 +220,3 @@ export function Navbar({ name, links, theme, toggleTheme }) {
     </header>
   );
 }
-

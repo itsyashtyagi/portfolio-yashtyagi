@@ -5,23 +5,22 @@ import {
   SparklesIcon,
   GlobeIcon,
   SmartphoneIcon,
+  ExternalLinkIcon,
+  MonitorIcon,
 } from "@/components/common/Icons";
 
 export function ProjectDetail({ project, allProjects }) {
   const [activeStep, setActiveStep] = useState(0);
   const [activeScreenIndex, setActiveScreenIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [lightboxPlaying, setLightboxPlaying] = useState(false);
   const galleryTrackRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    setActiveScreenIndex(0);
-    setLightboxIndex(null);
-  }, [project.id]);
+  }, [project?.id]);
 
   // Normalize screenshots (supports array of image strings or objects with src/title/caption)
-  const normalizedScreenshots = (project.screenshots || []).map((item, idx) => {
+  const normalizedScreenshots = (project?.screenshots || []).map((item, idx) => {
     if (typeof item === "string") {
       return {
         id: `screen-${idx + 1}`,
@@ -81,7 +80,7 @@ export function ProjectDetail({ project, allProjects }) {
 
   if (!project) return null;
 
-  // Calculate Next and Previous projects for bottom switcher
+  const isWeb = project.type === "web";
   const currentIndex = allProjects.findIndex((p) => p.id === project.id);
   const prevProject =
     currentIndex > 0 ? allProjects[currentIndex - 1] : allProjects[allProjects.length - 1];
@@ -92,7 +91,7 @@ export function ProjectDetail({ project, allProjects }) {
     <div className="project-detail-view">
       {/* Top Navigation Bar */}
       <div className="project-top-bar">
-        <a href="#apps" className="back-link">
+        <a href="#work" className="back-link">
           <svg
             width="18"
             height="18"
@@ -106,13 +105,13 @@ export function ProjectDetail({ project, allProjects }) {
             <line x1="19" y1="12" x2="5" y2="12" />
             <polyline points="12 19 5 12 12 5" />
           </svg>
-          <span>Back to All Projects</span>
+          <span>Back to All Work</span>
         </a>
 
         <div className="project-breadcrumbs">
           <span>Home</span>
           <span className="crumb-sep">/</span>
-          <span>Projects</span>
+          <span>{isWeb ? "Websites" : "Mobile Apps"}</span>
           <span className="crumb-sep">/</span>
           <span className="crumb-current">{project.name}</span>
         </div>
@@ -121,7 +120,7 @@ export function ProjectDetail({ project, allProjects }) {
       {/* Hero Section */}
       <section className="project-hero">
         <div className="project-header-left">
-          {/* App Brand Header: Static Logo + Category + Live Status */}
+          {/* Brand Header */}
           <div className="project-brand-badge">
             <div
               className="project-hero-logo-wrap"
@@ -130,11 +129,20 @@ export function ProjectDetail({ project, allProjects }) {
                 borderColor: `${project.accent}50`,
               }}
             >
-              <img
-                src={project.logo}
-                alt={`${project.name} app logo`}
-                className="project-hero-logo"
-              />
+              {project.logo ? (
+                <img
+                  src={project.logo}
+                  alt={`${project.name} logo`}
+                  className="project-hero-logo"
+                />
+              ) : (
+                <span
+                  className="app-logo-monogram"
+                  style={{ background: project.accentGradient }}
+                >
+                  {project.brandInitials || project.name.slice(0, 2).toUpperCase()}
+                </span>
+              )}
             </div>
             <div className="project-badge-row">
               <span
@@ -147,6 +155,12 @@ export function ProjectDetail({ project, allProjects }) {
               >
                 {project.category}
               </span>
+              {project.framework && (
+                <span className="spec-badge spec-badge-compact">
+                  {isWeb ? <MonitorIcon size={12} /> : <SmartphoneIcon size={12} />}
+                  <span>{project.framework}</span>
+                </span>
+              )}
               {project.highlights?.status && (
                 <span className="project-status-pill">
                   <span className="status-live-dot" />
@@ -181,25 +195,37 @@ export function ProjectDetail({ project, allProjects }) {
           </div>
 
           <div className="project-store-actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                <GlobeIcon size={16} />
+                <span>Visit Live Website</span>
+                <ExternalLinkIcon size={14} />
+              </a>
+            )}
             <StoreButton platform="play" href={project.playStore} />
             <StoreButton platform="apple" href={project.appStore} />
           </div>
         </div>
 
-        {/* Hero Visual Mockup: Interactive Animated Smartphone Walkthrough */}
+        {/* Hero Visual Mockup: Phone Showcase for Mobile, Interactive Browser Frame for Web */}
         <div className="project-mockup-wrapper">
-          {normalizedScreenshots.length > 0 ? (
+          {!isWeb && normalizedScreenshots.length > 0 ? (
             <div
               className="phone-showcase-container"
               style={{ "--project-accent": project.accent }}
             >
-              {/* Floating Ambient Aura Glow */}
               <div
                 className="phone-ambient-aura"
-                style={{ background: `radial-gradient(circle, ${project.accent}40 0%, transparent 70%)` }}
+                style={{
+                  background: `radial-gradient(circle, ${project.accent}40 0%, transparent 70%)`,
+                }}
               />
 
-              {/* Floating Badges */}
               <div
                 className="phone-floating-pill float-top-left"
                 style={{
@@ -222,7 +248,6 @@ export function ProjectDetail({ project, allProjects }) {
                 <span>{normalizedScreenshots.length} Live UI Screens</span>
               </div>
 
-              {/* Smartphone Chassis */}
               <div
                 className="phone-mockup-frame"
                 style={{
@@ -230,7 +255,6 @@ export function ProjectDetail({ project, allProjects }) {
                   boxShadow: `0 30px 70px -15px ${project.accent}40, 0 0 0 1px rgba(255, 255, 255, 0.1)`,
                 }}
               >
-                {/* Phone Status Bar & Dynamic Island */}
                 <div className="phone-device-header">
                   <span className="phone-time">9:41</span>
                   <div className="phone-dynamic-island">
@@ -242,14 +266,22 @@ export function ProjectDetail({ project, allProjects }) {
                       <path d="M0 10h2v2H0zm3-3h2v5H3zm3-3h2v8H6zm3-3h2v11H9zm3-1h2v12h-2z" />
                     </svg>
                     <svg width="15" height="10" viewBox="0 0 20 12" fill="currentColor">
-                      <rect x="0" y="1" width="16" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
+                      <rect
+                        x="0"
+                        y="1"
+                        width="16"
+                        height="10"
+                        rx="3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                      />
                       <rect x="2" y="3" width="10" height="6" rx="1" />
                       <path d="M18 4v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     </svg>
                   </div>
                 </div>
 
-                {/* Screen Indicator Segments */}
                 <div className="phone-story-progress-bar">
                   {normalizedScreenshots.map((_, i) => (
                     <div
@@ -269,12 +301,13 @@ export function ProjectDetail({ project, allProjects }) {
                   ))}
                 </div>
 
-                {/* Screenshot Viewport */}
                 <div
                   className="phone-screen-viewport"
                   onClick={() =>
                     handleSelectScreen(
-                      activeScreenIndex < normalizedScreenshots.length - 1 ? activeScreenIndex + 1 : 0
+                      activeScreenIndex < normalizedScreenshots.length - 1
+                        ? activeScreenIndex + 1
+                        : 0
                     )
                   }
                   title="Click to view next screen"
@@ -285,16 +318,12 @@ export function ProjectDetail({ project, allProjects }) {
                     className="phone-screen-image"
                     key={`${activeScreenIndex}-${normalizedScreenshots[activeScreenIndex]?.src}`}
                   />
-
-                  {/* Glass Sheen Reflection */}
                   <div className="phone-glass-sheen" />
                 </div>
 
-                {/* Phone Home Bar */}
                 <div className="phone-home-indicator" />
               </div>
 
-              {/* Screen Navigation Row */}
               <div className="phone-controls-panel">
                 <div className="phone-nav-row">
                   <button
@@ -302,7 +331,9 @@ export function ProjectDetail({ project, allProjects }) {
                     className="phone-arrow-btn"
                     onClick={() =>
                       handleSelectScreen(
-                        activeScreenIndex > 0 ? activeScreenIndex - 1 : normalizedScreenshots.length - 1
+                        activeScreenIndex > 0
+                          ? activeScreenIndex - 1
+                          : normalizedScreenshots.length - 1
                       )
                     }
                     aria-label="Previous screen"
@@ -326,7 +357,9 @@ export function ProjectDetail({ project, allProjects }) {
                     className="phone-arrow-btn"
                     onClick={() =>
                       handleSelectScreen(
-                        activeScreenIndex < normalizedScreenshots.length - 1 ? activeScreenIndex + 1 : 0
+                        activeScreenIndex < normalizedScreenshots.length - 1
+                          ? activeScreenIndex + 1
+                          : 0
                       )
                     }
                     aria-label="Next screen"
@@ -339,12 +372,12 @@ export function ProjectDetail({ project, allProjects }) {
               </div>
             </div>
           ) : (
-            /* Fallback Mockup Card when no screenshots yet */
+            /* Browser Mockup Frame for Web Platforms */
             <div
               className="mockup-frame"
               style={{
-                borderColor: `${project.accent}40`,
-                boxShadow: `0 20px 50px -10px ${project.accent}25`,
+                borderColor: `${project.accent}45`,
+                boxShadow: `0 25px 60px -12px ${project.accent}30`,
               }}
             >
               <div className="mockup-header-bar">
@@ -353,29 +386,50 @@ export function ProjectDetail({ project, allProjects }) {
                   <span className="mockup-dot dot-yellow" />
                   <span className="mockup-dot dot-green" />
                 </div>
-                <span className="mockup-url-pill">app://{project.id}.live</span>
+                <a
+                  href={project.liveUrl || "#"}
+                  target={project.liveUrl ? "_blank" : undefined}
+                  rel={project.liveUrl ? "noreferrer" : undefined}
+                  className="mockup-url-pill"
+                >
+                  https://{project.displayUrl || `${project.id}.live`}
+                </a>
               </div>
 
               <div className="mockup-screen-content">
                 <div className="mockup-logo-showcase">
-                  <img
-                    src={project.logo}
-                    alt={`${project.name} app logo`}
-                    className="mockup-app-logo"
-                    style={{
-                      boxShadow: `0 12px 30px -8px ${project.accent}40`,
-                    }}
-                  />
+                  {project.logo ? (
+                    <img
+                      src={project.logo}
+                      alt={`${project.name} logo`}
+                      className="mockup-app-logo"
+                      style={{
+                        boxShadow: `0 12px 30px -8px ${project.accent}40`,
+                      }}
+                    />
+                  ) : (
+                    <div
+                      className="mockup-app-logo mockup-monogram-box"
+                      style={{
+                        background: project.accentGradient,
+                        boxShadow: `0 12px 30px -8px ${project.accent}40`,
+                      }}
+                    >
+                      {project.brandInitials || project.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
                   <div className="mockup-app-info">
                     <span className="mockup-app-title">{project.name}</span>
-                    <span className="mockup-app-cat">{project.category}</span>
+                    <span className="mockup-app-cat">
+                      {project.framework} • {project.category}
+                    </span>
                   </div>
                 </div>
 
                 <div className="mockup-feature-carousel">
                   <div className="carousel-glow" style={{ background: project.accent }} />
-                  <span className="carousel-card-step">
-                    Step {project.howItWorks[activeStep]?.step || "01"}
+                  <span className="carousel-card-step" style={{ color: project.accent }}>
+                    Flow {project.howItWorks[activeStep]?.step || "01"}
                   </span>
                   <h4 className="carousel-card-title">
                     {project.howItWorks[activeStep]?.title || "Core Experience"}
@@ -385,19 +439,33 @@ export function ProjectDetail({ project, allProjects }) {
                   </p>
                 </div>
 
-                <div className="mockup-step-indicators">
-                  {project.howItWorks.map((step, idx) => (
-                    <button
-                      key={step.step}
-                      type="button"
-                      className={`step-dot-btn ${activeStep === idx ? "active" : ""}`}
-                      onClick={() => setActiveStep(idx)}
-                      aria-label={`View step ${step.step}`}
-                      style={{
-                        backgroundColor: activeStep === idx ? project.accent : undefined,
-                      }}
-                    />
-                  ))}
+                <div className="mockup-footer-bar">
+                  <div className="mockup-step-indicators">
+                    {project.howItWorks.map((step, idx) => (
+                      <button
+                        key={step.step}
+                        type="button"
+                        className={`step-dot-btn ${activeStep === idx ? "active" : ""}`}
+                        onClick={() => setActiveStep(idx)}
+                        aria-label={`View step ${step.step}`}
+                        style={{
+                          backgroundColor: activeStep === idx ? project.accent : undefined,
+                        }}
+                      />
+                    ))}
+                  </div>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mockup-open-live"
+                      style={{ color: project.accent }}
+                    >
+                      <span>Open Site</span>
+                      <ExternalLinkIcon size={12} />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -437,7 +505,6 @@ export function ProjectDetail({ project, allProjects }) {
             </div>
 
             <div className="screens-header-actions">
-
               {normalizedScreenshots.length > 2 && (
                 <div className="screens-scroll-controls">
                   <button
@@ -472,10 +539,8 @@ export function ProjectDetail({ project, allProjects }) {
                 className="screen-device-card"
                 onClick={() => {
                   setLightboxIndex(idx);
-                  setLightboxPlaying(false);
                 }}
               >
-                {/* Device Chassis */}
                 <div
                   className="screen-phone-frame"
                   style={{
@@ -502,7 +567,6 @@ export function ProjectDetail({ project, allProjects }) {
                   </div>
                 </div>
 
-                {/* Screen Caption & Metadata */}
                 <div className="screen-card-meta">
                   <div className="screen-meta-top">
                     <span
@@ -535,7 +599,7 @@ export function ProjectDetail({ project, allProjects }) {
           </div>
           <h2 className="section-title">How It Works</h2>
           <p className="section-subtitle">
-            A seamless, end-to-end user workflow engineered for high performance and intuitive mobile interaction.
+            End-to-end user experience engineered for speed, clarity, and reliable production performance.
           </p>
         </div>
 
@@ -571,7 +635,7 @@ export function ProjectDetail({ project, allProjects }) {
             <span className="kicker-sep">/</span>
             <span className="kicker-label">Capabilities</span>
           </div>
-          <h2 className="section-title">Key Capabilities & Features</h2>
+          <h2 className="section-title">Key Capabilities &amp; Features</h2>
         </div>
 
         <div className="features-grid">
@@ -601,7 +665,7 @@ export function ProjectDetail({ project, allProjects }) {
             <span className="kicker-sep">/</span>
             <span className="kicker-label">Engineering</span>
           </div>
-          <h2 className="section-title">Tech Stack & Tools</h2>
+          <h2 className="section-title">Tech Stack &amp; Tools</h2>
         </div>
 
         <div className="project-tech-tags">
@@ -613,7 +677,7 @@ export function ProjectDetail({ project, allProjects }) {
         </div>
       </section>
 
-      {/* Bottom Switcher: Previous & Next Project */}
+      {/* Bottom Switcher */}
       <nav className="project-switcher" aria-label="Adjacent Projects">
         <a href={`#/project/${prevProject.id}`} className="switcher-card prev-card">
           <div className="switcher-label">← Previous Project</div>
@@ -628,37 +692,30 @@ export function ProjectDetail({ project, allProjects }) {
         </a>
       </nav>
 
-      {/* Call to Action Banner */}
+      {/* Freelance CTA Banner */}
       <div className="project-cta-banner">
         <div className="cta-banner-content">
-          <h3>Interested in building a high-impact app like {project.name}?</h3>
+          <h3>Want to build a {isWeb ? "website" : "mobile app"} like {project.name}?</h3>
           <p>
-            Let's discuss technical architecture, Flutter engineering, or end-to-end store deployment.
+            Tell me what you&apos;re launching—I&apos;ll reply within 2 hours with a clear timeline, stack plan, and quote.
           </p>
         </div>
         <a href="#contact" className="btn btn-primary">
-          <span>Let's Talk</span>
+          <span>Start a Project</span>
           <ArrowRightIcon />
         </a>
       </div>
 
-      {/* Lightbox Modal with Fullscreen Video Walkthrough Mode */}
+      {/* Lightbox Modal */}
       {lightboxIndex !== null && normalizedScreenshots[lightboxIndex] && (
         <div
           className="lightbox-overlay"
-          onClick={() => {
-            setLightboxIndex(null);
-            setLightboxPlaying(false);
-          }}
+          onClick={() => setLightboxIndex(null)}
           role="dialog"
           aria-modal="true"
           aria-label="Image preview"
         >
-          <div
-            className="lightbox-dialog"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Top Toolbar: Counter + Close */}
+          <div className="lightbox-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox-top-toolbar">
               <div className="lightbox-top-counter">
                 <span style={{ color: project.accent, fontWeight: 600 }}>
@@ -679,7 +736,6 @@ export function ProjectDetail({ project, allProjects }) {
               </button>
             </div>
 
-            {/* Left Nav Arrow */}
             <button
               type="button"
               className="lightbox-arrow-btn prev"
@@ -695,7 +751,6 @@ export function ProjectDetail({ project, allProjects }) {
               </svg>
             </button>
 
-            {/* Main Stage */}
             <div className="lightbox-stage">
               <div
                 className="lightbox-phone-frame"
@@ -713,7 +768,6 @@ export function ProjectDetail({ project, allProjects }) {
                 />
               </div>
 
-              {/* Bottom Caption Card */}
               <div className="lightbox-caption-card">
                 <div className="lightbox-caption-header">
                   <span
@@ -736,7 +790,6 @@ export function ProjectDetail({ project, allProjects }) {
               </div>
             </div>
 
-            {/* Right Nav Arrow */}
             <button
               type="button"
               className="lightbox-arrow-btn next"

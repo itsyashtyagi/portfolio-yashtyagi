@@ -1,4 +1,4 @@
-export function Footer({ name, role = "Mobile Application Engineer" }) {
+export function Footer({ name, tagline = "Freelance Web & Mobile Developer • React, Next.js & Flutter" }) {
   const currentYear = new Date().getFullYear();
 
   const handleScrollToTop = (e) => {
@@ -9,31 +9,26 @@ export function Footer({ name, role = "Mobile Application Engineer" }) {
   return (
     <footer className="footer">
       <div className="wrapper footer-container">
-        {/* Top Tier: Brand & Navigation */}
         <div className="footer-top">
           <div className="footer-left">
             <span className="footer-brand">{name}</span>
-            <span className="footer-tagline">
-              {role} • Flutter &amp; Native Platforms
-            </span>
+            <span className="footer-tagline">{tagline}</span>
           </div>
 
           <div className="footer-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#apps">Projects</a>
-            <a href="#experience">Experience</a>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#skills">Stack</a>
+            <a href="#process">Process</a>
             <a href="#contact">Contact</a>
           </div>
         </div>
 
-        {/* Subtle Elegant Divider */}
         <div className="footer-divider" />
 
-        {/* Bottom Tier: Copyright & Back-to-Top */}
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {currentYear} {name}. Crafted for high performance and reliability.
+            © {currentYear} {name}. Designed with modern React &amp; Framer Motion. Available worldwide for freelance contracts.
           </p>
           <button
             type="button"

@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import {
   CodeIcon,
   LayersIcon,
@@ -6,96 +7,107 @@ import {
   RocketIcon,
   DatabaseIcon,
   ShieldCheckIcon,
-  CubeIcon,
-  TerminalIcon,
+  MonitorIcon,
 } from "@/components/common/Icons";
 
 const CATEGORY_META = {
-  "Languages": {
-    icon: CodeIcon,
-    badge: "Core Stack",
-  },
-  "Cross-Platform Framework": {
-    icon: LayersIcon,
-    badge: "Primary Engine",
+  "Web Frontend & SSR": {
+    icon: MonitorIcon,
+    badge: "Web Stack",
     featured: true,
   },
-  "Native Platforms": {
+  "Cross-Platform Mobile": {
+    icon: LayersIcon,
+    badge: "Mobile Core",
+    featured: true,
+  },
+  "Native Mobile Platforms": {
     icon: SmartphoneIcon,
-    badge: "Mobile OS",
+    badge: "Native OS",
   },
-  "State Management & Libraries": {
+  "State & Architecture": {
     icon: CpuIcon,
-    badge: "State & Logic",
+    badge: "Clean Code",
   },
-  "App Deployment & Release": {
+  "Deployment & Store Releases": {
     icon: RocketIcon,
-    badge: "Store Release",
+    badge: "Launch",
   },
-  "Backend & Integrations": {
+  "Backend, Auth & Cloud": {
     icon: DatabaseIcon,
-    badge: "Cloud & APIs",
+    badge: "Integrations",
   },
-  "Testing & Quality": {
+  "Quality, Testing & Workflow": {
     icon: ShieldCheckIcon,
     badge: "Reliability",
   },
-  "Architecture & Practices": {
-    icon: CubeIcon,
-    badge: "Clean Patterns",
-  },
-  "Dev Tools": {
-    icon: TerminalIcon,
-    badge: "Workflow",
+};
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+    },
   },
 };
 
-function parseSkill(rawSkill) {
-  if (rawSkill.includes("(basic)")) {
-    return {
-      name: rawSkill.replace("(basic)", "").trim(),
-      level: "Basic",
-    };
-  }
-  return {
-    name: rawSkill,
-    level: null,
-  };
-}
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 export function Skills({ skills }) {
   if (!skills || skills.length === 0) return null;
 
   return (
     <section id="skills" className="section-container skills-section">
-      <div className="section-header">
-        <div className="section-kicker">
-          <span className="kicker-badge">01</span>
+      <motion.div
+        className="section-header"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6 }}
+      >
+        {/* <div className="section-kicker">
+          <span className="kicker-badge">03</span>
           <span className="kicker-sep">/</span>
-          <span className="kicker-label">Stack &amp; Architecture</span>
-        </div>
-        <h2 className="section-title">Skills &amp; Engineering Stack</h2>
+          <span className="kicker-label">Engineering Stack</span>
+        </div> */}
+        <h2 className="section-title">Full-Stack Web &amp; Mobile Toolkit</h2>
         <p className="section-subtitle">
-          Battle-tested toolchain for shipping high-performance, store-ready mobile applications with clean architecture and 60fps fluid UX.
+          Modern technologies I use to build lightning-fast SEO-friendly web platforms and smooth 60fps iOS &amp; Android apps without friction.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="skills-grid">
+      <motion.div
+        className="skills-grid"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+      >
         {skills.map((group) => {
           const meta = CATEGORY_META[group.category] || {
             icon: CodeIcon,
-            badge: "Skills",
+            badge: "Stack",
             featured: false,
           };
           const Icon = meta.icon;
-          const isFeatured = Boolean(meta.featured);
+          const isFeatured = Boolean(group.featured || meta.featured);
 
           return (
-            <div
+            <motion.div
               key={group.category}
+              variants={cardVariants}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
               className={`skill-card ${isFeatured ? "skill-card-featured" : ""}`}
             >
-              {/* Card Header with Icon, Title & Meta Badge */}
               <div className="skill-card-header">
                 <div className="skill-card-identity">
                   <div className="skill-icon-wrap">
@@ -106,11 +118,12 @@ export function Skills({ skills }) {
                 <span className="skill-category-badge">{meta.badge}</span>
               </div>
 
-              {/* Skills Tags */}
               <div className="skill-tags">
                 {group.items.map((skill) => {
-                  const { name, level } = parseSkill(skill);
-                  const isPrimary = name === "Flutter";
+                  const isPrimary =
+                    skill === "Flutter" ||
+                    skill === "Next.js" ||
+                    skill === "React";
 
                   return (
                     <span
@@ -118,23 +131,15 @@ export function Skills({ skills }) {
                       className={`skill-tag ${isPrimary ? "skill-tag-primary" : ""}`}
                     >
                       {isPrimary && <span className="skill-dot-primary" />}
-                      <span className="skill-tag-name">{name}</span>
-                      {level && <span className="skill-level-badge">{level}</span>}
+                      <span className="skill-tag-name">{skill}</span>
                     </span>
                   );
                 })}
               </div>
-
-              {/* Extra spotlight footer for Cross-Platform Core */}
-              {isFeatured && (
-                <div className="skill-featured-note">
-                  <span>Specialized in Flutter cross-platform architecture with native iOS &amp; Android bridging.</span>
-                </div>
-              )}
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </section>
   );
 }

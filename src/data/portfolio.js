@@ -58,9 +58,15 @@ import ccgGuardThree from "@/assets/ccgGuard/ccgGuard_three.webp";
 
 export const PORTFOLIO_DATA = {
   name: "Yash Tyagi",
-  role: "Mobile Application Engineer",
+  role: "Freelance Mobile & Web Developer",
+  tagline: "Flutter Mobile Apps • React & Next.js Web Platforms",
   company: "Mobilz Pvt Ltd",
   phone: "+91 8006402554",
+  availability: {
+    status: "Available for Freelance Projects",
+    responseTime: "Replies within 2 hrs",
+    timezone: "IST (Flexible for US / EU / UK overlap)",
+  },
   links: {
     github: "https://github.com/itsyashtyagi",
     linkedin: "https://www.linkedin.com/in/itstyagiyash/",
@@ -68,64 +74,126 @@ export const PORTFOLIO_DATA = {
     whatsapp: "https://wa.me/918006402554",
     gmail: "mailto:yashtyagi8006@gmail.com",
   },
-  bio: "I am Yash Tyagi, currently working as a Software Engineer at Mobilz Pvt Ltd. I have successfully delivered more than 10+ high-performance mobile applications, bridging the gap between complex architectural design and seamless user experiences.",
+  bio: "I help founders, startups, and businesses launch fast, reliable web platforms (React & Next.js) and production mobile apps (Flutter, iOS & Android) — engineered for conversion, scale, and smooth user experiences.",
+  services: [
+    {
+      id: "web-platforms",
+      badge: "React & Next.js",
+      title: "High-Converting Websites & Web Apps",
+      desc: "Fast, SEO-optimized Next.js sites, interactive React dashboards, and multi-language customer portals designed to turn visitors into paying users.",
+      deliverables: [
+        "Next.js SSR / App Router & SEO",
+        "Responsive React UI & Animations",
+        "Auth, Payments & API Integrations",
+      ],
+      timeline: "1 – 3 Weeks",
+      accent: "#38bdf8",
+    },
+    {
+      id: "mobile-apps",
+      badge: "Flutter, iOS & Android",
+      title: "Cross-Platform Mobile Applications",
+      desc: "Production-grade iOS and Android apps built from a single clean codebase with native performance, push notifications, and full App Store & Play Store submission.",
+      deliverables: [
+        "iOS & Android Store-Ready Builds",
+        "Clean Architecture (Bloc / Provider)",
+        "Play Console & App Store Release",
+      ],
+      timeline: "3 – 6 Weeks",
+      accent: "#10b981",
+    },
+    {
+      id: "full-mvp",
+      badge: "End-to-End MVP",
+      title: "Complete Web + Mobile Product Launch",
+      desc: "Need both a web presence/portal and a mobile app that share the same backend? I ship cohesive ecosystems—just like myKoreme and Mindto.",
+      deliverables: [
+        "Unified Web & Mobile Experience",
+        "Firebase / REST Backend Integration",
+        "Rapid Weekly Milestones",
+      ],
+      timeline: "4 – 8 Weeks",
+      accent: "#f59e0b",
+    },
+    {
+      id: "optimization",
+      badge: "Upgrade & Rescue",
+      title: "Performance Fixes, Redesigns & Scaling",
+      desc: "Already have a live React, Next.js, or Flutter product that feels slow or buggy? I audit, refactor, modernize UI, and unblock store rejections quickly.",
+      deliverables: [
+        "Core Web Vitals & FPS Tuning",
+        "UI/UX Polish & Responsive Fixes",
+        "Crash Fixes & SDK Upgrades",
+      ],
+      timeline: "3 – 10 Days",
+      accent: "#0ea5e9",
+    },
+  ],
+  process: [
+    {
+      step: "01",
+      title: "Quick Discovery & Fixed Scope",
+      desc: "A focused 20-minute call or WhatsApp chat to align on your goals, timeline, and exact deliverables—with clear pricing and zero fluff.",
+    },
+    {
+      step: "02",
+      title: "UI Architecture & Rapid Prototype",
+      desc: "I translate your brand or Figma designs into clean, responsive Next.js / React or Flutter components you can test right away.",
+    },
+    {
+      step: "03",
+      title: "Weekly Working Builds",
+      desc: "You receive live preview links (Vercel/staging) or TestFlight/APK builds every week so you see real progress, never radio silence.",
+    },
+    {
+      step: "04",
+      title: "Launch, Store Approval & Handover",
+      desc: "Full deployment to production web hosting, Play Store & App Store—plus clean Git source code and post-launch support.",
+    },
+  ],
   skills: [
     {
-      category: "Languages",
-      items: ["Dart", "Kotlin", "Swift", "JavaScript"],
+      category: "Web Frontend & SSR",
+      items: ["Next.js", "React", "JavaScript (ES6+)", "HTML5 & Modern CSS", "SEO & Core Web Vitals"],
+      featured: true,
     },
     {
-      category: "Cross-Platform Framework",
-      items: ["Flutter"],
+      category: "Cross-Platform Mobile",
+      items: ["Flutter", "Dart", "Platform Channels (Native Bridging)"],
+      featured: true,
     },
     {
-      category: "Native Platforms",
-      items: ["Android SDK", "iOS / SwiftUI"],
+      category: "Native Mobile Platforms",
+      items: ["Android SDK", "Kotlin", "iOS / SwiftUI", "Swift"],
     },
     {
-      category: "State Management & Libraries",
-      items: ["Provider", "GetX", "Bloc"],
+      category: "State & Architecture",
+      items: ["Bloc", "Provider", "GetX", "MVVM / Clean Architecture"],
     },
     {
-      category: "App Deployment & Release",
+      category: "Deployment & Store Releases",
       items: [
+        "Vercel & Web Hosting",
         "Google Play Console",
         "App Store Connect",
-        "App Signing",
-        "Fastlane",
+        "App Signing & Fastlane",
       ],
     },
     {
-      category: "Backend & Integrations",
+      category: "Backend, Auth & Cloud",
       items: [
         "RESTful APIs",
-        "Firebase (Auth, Firestore, Push Notifications, Crashlytics, Analytics)",
+        "Firebase (Auth, Firestore, FCM, Crashlytics)",
+        "Payment Gateways",
       ],
     },
     {
-      category: "Testing & Quality",
+      category: "Quality, Testing & Workflow",
       items: [
-        "Unit Testing",
-        "Widget Testing",
-        "Debugging & Crash Analysis",
-      ],
-    },
-    {
-      category: "Architecture & Practices",
-      items: [
-        "MVVM / Clean Architecture",
-        "Agile/Scrum",
-        "Platform Channels (Flutter–Native bridging)",
-      ],
-    },
-    {
-      category: "Dev Tools",
-      items: [
-        "Git/GitHub",
-        "VS Code",
-        "Android Studio",
-        "Xcode",
-        "CI/CD basics (GitHub Actions)",
+        "Unit & Widget Testing",
+        "Git / GitHub",
+        "CI/CD (GitHub Actions)",
+        "Debugging & Performance Audits",
       ],
     },
   ],
@@ -137,9 +205,9 @@ export const PORTFOLIO_DATA = {
       isPromoted: true,
       roles: [
         {
-          title: "Software Engineer",
+          title: "Software Engineer (Web & Mobile Delivery)",
           period: "Oct 2024 - Present",
-          desc: "Developed and optimized several production-level applications, focusing on performance, UI/UX precision, and API integration, and ensure high-standard code architecture across all Flutter projects.",
+          desc: "Architected and shipped production web platforms (React, Next.js) and cross-platform Flutter mobile apps—including live healthcare, sports psychology, travel, and matchmaking products.",
         },
       ],
     },
@@ -150,13 +218,215 @@ export const PORTFOLIO_DATA = {
       isPromoted: false,
       role: "Software Engineer Intern",
       period: "March 2024 - August 2024",
-      desc: "Hands-on internship where I built the CloudHR mobile app from scratch and gained expertise in the Flutter ecosystem.",
+      desc: "Built the CloudHR mobile application from scratch with clean architecture, geofenced attendance, and production store deployment.",
     },
   ],
-  apps: [
+  projects: [
+    // ==================== LIVE WEB PLATFORMS (REACT & NEXT.JS) ====================
+    {
+      id: "mykoreme-web",
+      type: "web",
+      framework: "Next.js",
+      name: "My Koreme Web",
+      category: "Healthcare & Telehealth",
+      tagline: "Next.js Telehealth Patient Portal & Anti-Aging Medical Platform",
+      desc: "Production Next.js web application for Koreme Anti-Aging & Medical Group—featuring telehealth onboarding, lab tracking, treatment workflows, and AI-assisted patient guidance.",
+      overview:
+        "My Koreme is the web patient platform for Koreme Anti-Aging and Medical Group, engineered with Next.js to deliver instant page loads, strong search visibility, and a trustworthy medical UI. Patients explore physician-guided hormone optimization, medical weight loss, and longevity therapies, upload clinical documentation, and coordinate virtual consultations seamlessly from desktop or mobile browsers.",
+      liveUrl: "https://mykoreme.com/",
+      displayUrl: "mykoreme.com",
+      logo: myKoremeLogo,
+      accent: "#0ea5e9",
+      accentGradient: "linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%)",
+      highlights: {
+        platform: "Next.js Web App",
+        architecture: "SSR / App Router + SEO",
+        status: "Live in Production",
+      },
+      previewMetrics: [
+        { label: "Stack", value: "Next.js" },
+        { label: "Domain", value: "Telehealth" },
+        { label: "Ecosystem", value: "Web + Mobile" },
+      ],
+      tags: ["Next.js SSR", "Telehealth Intake", "Lab Tracking", "AI Guidance"],
+      howItWorks: [
+        {
+          step: "01",
+          title: "Fast SSR Landing & Service Discovery",
+          desc: "Server-rendered Next.js pages present personalized anti-aging, hormone optimization, and wellness therapies with crisp responsive layouts.",
+        },
+        {
+          step: "02",
+          title: "Digital Patient Onboarding",
+          desc: "Guided medical intake flows allow prospective and returning patients to submit profiles, lab statuses, and consultation requests online.",
+        },
+        {
+          step: "03",
+          title: "Unified Care & Lab Portal",
+          desc: "Integrates smoothly with Koreme's clinical ecosystem—aligning web patient interactions with mobile reminders and treatment tracking.",
+        },
+        {
+          step: "04",
+          title: "AI Wellness Guidance & Support",
+          desc: "Interactive navigation and AI-assisted guidance help patients quickly understand therapy protocols and next clinical steps.",
+        },
+      ],
+      keyFeatures: [
+        "Server-Side Rendered Next.js Architecture for Fast Load & SEO",
+        "Responsive Telehealth Patient Portal Across Desktop & Mobile",
+        "Physician-Guided Therapy & Treatment Program Showcases",
+        "Seamless Integration with Koreme Clinical & Mobile Ecosystem",
+        "Clean Medical UI Focused on Trust & Conversion",
+      ],
+      techStack: [
+        "Next.js",
+        "React",
+        "JavaScript",
+        "Modern CSS / Responsive UI",
+        "REST API Integration",
+        "SEO Optimization",
+      ],
+      previewImage: koremeOne,
+      screenshots: [koremeOne, koremeTwo, koremeThree],
+    },
+    {
+      id: "mindto-web",
+      type: "web",
+      framework: "React",
+      name: "Mindto Web",
+      category: "Sports Psychology & AI",
+      tagline: "React Web Platform for Athlete Mental Performance & Well-Being",
+      desc: "Interactive React web platform for Mindto—showcasing expert-led mental training journeys, AI-assisted personalization, and athlete onboarding for schools, teams, and pros.",
+      overview:
+        "Mindto (mindto.io) is a human-driven, AI-assisted platform built to empower young and competitive athletes with mental toughness, focus, and well-being. Built with React, the web platform communicates Mindto's value clearly to athletes, parents, coaches, and sports organizations—highlighting Mindto Masters audio journeys, app capabilities, and structured onboarding.",
+      liveUrl: "https://www.mindto.io/",
+      displayUrl: "mindto.io",
+      logo: mindtoLogo,
+      accent: "#22c55e",
+      accentGradient: "linear-gradient(135deg, #16a34a 0%, #4ade80 100%)",
+      highlights: {
+        platform: "React Web App",
+        architecture: "Component-Driven SPA",
+        status: "Live in Production",
+      },
+      previewMetrics: [
+        { label: "Stack", value: "React" },
+        { label: "Audience", value: "Athletes & Teams" },
+        { label: "Ecosystem", value: "Web + iOS App" },
+      ],
+      tags: ["React SPA", "Sports Psychology", "Mental Toughness", "Audio Journeys"],
+      howItWorks: [
+        {
+          step: "01",
+          title: "Interactive Product Storytelling",
+          desc: "Engaging React sections walk athletes and coaches through Sports Performance, Well-Being, and Mental Health pillars.",
+        },
+        {
+          step: "02",
+          title: "Mindto Masters & Journey Previews",
+          desc: "Highlights 3-to-5-minute audio journeys and expert sports psychology insights from trusted coaches and practitioners.",
+        },
+        {
+          step: "03",
+          title: "Audience-Specific Conversion Paths",
+          desc: "Tailored pathways for student-athletes, parents, and athletic academies looking to adopt mental performance training.",
+        },
+        {
+          step: "04",
+          title: "Cross-Device Web & App Funnel",
+          desc: "Smoothly bridges web visitors into the Mindto mobile ecosystem with high visual fidelity across all screen sizes.",
+        },
+      ],
+      keyFeatures: [
+        "Modular React Component Architecture with Smooth Interactions",
+        "Conversion-Focused Product Showcase for Athletes & Organizations",
+        "Responsive Layouts Tuned for Mobile, Tablet & Desktop Viewports",
+        "Unified Brand Identity Matching the Mindto Mobile App",
+        "Fast Client-Side Routing & Optimized Media Loading",
+      ],
+      techStack: [
+        "React",
+        "JavaScript (ES6+)",
+        "Responsive CSS",
+        "Interactive UI Components",
+        "Web Performance Optimization",
+      ],
+      previewImage: mindtoOne,
+      screenshots: [mindtoOne, mindtoTwo, mindtoThree],
+    },
+    {
+      id: "niyyah-marriage",
+      type: "web",
+      framework: "Next.js",
+      name: "Niyyah Marriage",
+      category: "Matchmaking & Community",
+      tagline: "Next.js Privacy-First Halal Matchmaking Platform (EN / FR)",
+      desc: "Multi-region Next.js web application for Niyyah Marriage—replacing swipe culture with manually reviewed applications, private profile sheets, and structured guardian-friendly introductions.",
+      overview:
+        "Niyyah Marriage is a distinctive halal matchmaking platform serving communities across France, Belgium, Switzerland, the United States, and Canada. Built with Next.js, the site delivers a calm, trustworthy, privacy-first experience with multilingual support (/en), clear explanation of its one-proposal-at-a-time workflow, and structured application flows.",
+      liveUrl: "https://www.niyyah-marriage.com/en",
+      displayUrl: "niyyah-marriage.com/en",
+      logo: null,
+      brandInitials: "NM",
+      accent: "#d97706",
+      accentGradient: "linear-gradient(135deg, #b45309 0%, #f59e0b 100%)",
+      highlights: {
+        platform: "Next.js Web App",
+        architecture: "Internationalized (/en) SSR",
+        status: "Live in Production",
+      },
+      previewMetrics: [
+        { label: "Stack", value: "Next.js" },
+        { label: "Regions", value: "EU & North America" },
+        { label: "Model", value: "Privacy-First" },
+      ],
+      tags: ["Next.js App Router", "Privacy-First", "Bilingual EN / FR", "Guardian Flows"],
+      howItWorks: [
+        {
+          step: "01",
+          title: "Values-Led Editorial Landing",
+          desc: "Clearly communicates a serious, swipe-free Nikah matchmaking philosophy with zero public profile catalogs.",
+        },
+        {
+          step: "02",
+          title: "Internationalized Multi-Region Routes",
+          desc: "Next.js localization (/en) supports English-speaking applicants in the US & Canada alongside French-speaking regions.",
+        },
+        {
+          step: "03",
+          title: "Structured Application & Review Flow",
+          desc: "Guides candidates through transparent onboarding, manual review expectations, and wali-inclusive introduction steps.",
+        },
+        {
+          step: "04",
+          title: "Transparent Pricing & FAQ Experience",
+          desc: "Presents per-introduction pricing and clear privacy commitments without confusing subscription dark patterns.",
+        },
+      ],
+      keyFeatures: [
+        "Next.js Internationalized Routing (/en) for Global Reach",
+        "High-Trust, Calm Editorial Design Tailored to Niche Audience",
+        "Fast Server-Rendered Pages & Strong Organic Search Structure",
+        "Clear Multi-Step Process & Transparent Pricing Presentation",
+        "Mobile-First Responsive Layout for Applicants on Any Device",
+      ],
+      techStack: [
+        "Next.js",
+        "React",
+        "Internationalization (i18n)",
+        "JavaScript",
+        "SEO & Metadata",
+        "Responsive UI",
+      ],
+      screenshots: [],
+    },
+
+    // ==================== PRODUCTION MOBILE APPS (FLUTTER) ====================
     {
       id: "mykoreme",
-      name: "myKoreme",
+      type: "mobile",
+      framework: "Flutter",
+      name: "myKoreme App",
       category: "Healthcare & Wellness",
       tagline: "Secure Patient Wellness & AI-Powered Therapy Companion",
       desc: "Patient portal app for Koreme Anti-aging and Medical Group, designed to securely manage personalized treatments, upload medical records, track therapy schedules, and access an AI wellness assistant.",
@@ -181,7 +451,7 @@ export const PORTFOLIO_DATA = {
         {
           step: "04",
           title: "Therapy Reminders & Orders",
-          desc: "Automated, push-notification schedules alert patients to upcoming treatment sessions, dose schedules, and exclusive patient specials.",
+          desc: "Automated push-notification schedules alert patients to upcoming treatment sessions, dose schedules, and exclusive patient specials.",
         },
       ],
       keyFeatures: [
@@ -197,14 +467,16 @@ export const PORTFOLIO_DATA = {
         "Dart",
         "Bloc State Management",
         "Firebase Auth & Cloud Messaging",
-        "RESTful APIs (FastAPI / Node)",
+        "RESTful APIs",
         "Biometric Authentication",
         "Google Play & App Store Live",
       ],
       playStore:
         "https://play.google.com/store/apps/details?id=com.koreme.app",
       appStore: "https://apps.apple.com/us/app/mykoreme/id6784136161",
+      liveUrl: "https://mykoreme.com/",
       logo: myKoremeLogo,
+      tags: ["Flutter iOS & Android", "Telehealth Portal", "Lab Uploads", "AI Companion"],
       screenshots: [
         {
           id: "koreme-1",
@@ -247,12 +519,14 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "chalo-reisen",
+      type: "mobile",
+      framework: "Flutter",
       name: "Chalo Reisen",
       category: "Travel & Tourism",
       tagline: "Your Personal India Trip Companion & Digital Travel Hub",
       desc: "All-in-one travel companion for India trips, organizing day-by-day itineraries, digital flight & hotel vouchers, local guide & driver contacts, and customized packing lists.",
       overview:
-        "Chalo! Reisen is your essential digital travel companion for journeys across India. Designed to support travelers before, during, and after their adventure, the app unifies day-to-day itineraries, flight/train tickets, hotel vouchers, and direct contact details for drivers, guides, and local representatives into a single, intuitive travel hub.",
+        "Chalo! Reisen is an essential digital travel companion for journeys across India. Designed to support travelers before, during, and after their adventure, the app unifies day-to-day itineraries, flight/train tickets, hotel vouchers, and direct contact details for drivers, guides, and local representatives into a single, intuitive travel hub.",
       howItWorks: [
         {
           step: "01",
@@ -296,6 +570,7 @@ export const PORTFOLIO_DATA = {
         "https://play.google.com/store/apps/details?id=com.chalo.reisen",
       appStore: "https://apps.apple.com/us/app/chalo-reisen/id6800291823",
       logo: chaloLogo,
+      tags: ["Flutter Travel App", "Daily Itinerary", "Offline Vouchers", "Multi-Currency"],
       screenshots: [
         {
           id: "chalo-1",
@@ -332,7 +607,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "mindto",
-      name: "Mindto",
+      type: "mobile",
+      framework: "Flutter",
+      name: "Mindto App",
       category: "Mental Performance",
       tagline: "Sports Psychology & Mental Toughness Audio Companion",
       desc: "Helps young athletes develop mental strength, confidence, and overall well-being through sports psychology tools and engaging audio experiences.",
@@ -378,7 +655,9 @@ export const PORTFOLIO_DATA = {
       ],
       appStore: "https://apps.apple.com/in/iphone/search?term=Mindto",
       playStore: "#",
+      liveUrl: "https://www.mindto.io/",
       logo: mindtoLogo,
+      tags: ["Flutter iOS", "Daily Audio Sessions", "Mental Tracking", "Athlete AI"],
       screenshots: [
         {
           id: "mindto-1",
@@ -451,6 +730,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "cloudhr",
+      type: "mobile",
+      framework: "Flutter",
       name: "CloudHR",
       category: "HR Management",
       tagline: "Enterprise Workforce Management & Automated HR Operations",
@@ -499,6 +780,7 @@ export const PORTFOLIO_DATA = {
         "https://play.google.com/store/apps/details?id=com.cloudhr&hl=en_IN",
       appStore: "https://apps.apple.com/in/app/cloudhr/id6751147780",
       logo: cloudhrLogo,
+      tags: ["Flutter Mobile", "Geofenced Clock-In", "HR & Attendance", "Offline Sync"],
       screenshots: [
         {
           id: "cloudhr-1",
@@ -535,6 +817,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "locafri",
+      type: "mobile",
+      framework: "Flutter",
       name: "LocaFri",
       category: "Car Rental",
       tagline: "Instant On-Demand Vehicle Rental & Booking Platform",
@@ -583,6 +867,7 @@ export const PORTFOLIO_DATA = {
         "https://play.google.com/store/apps/details?id=com.locafri.app&hl=en_IN",
       appStore: "#",
       logo: locafriLogo,
+      tags: ["Flutter", "African Diaspora", "Cultural Directory", "Google Maps"],
       screenshots: [
         {
           id: "locafri-1",
@@ -619,6 +904,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "ccg-athletics",
+      type: "mobile",
+      framework: "Flutter",
       name: "CCG Athletics",
       category: "Sports & Events",
       tagline: "Comprehensive Tournament, Ticketing & Merchandise Ecosystem",
@@ -668,6 +955,7 @@ export const PORTFOLIO_DATA = {
       appStore:
         "https://apps.apple.com/us/app/ccg-collective-city-game/id6753856914",
       logo: ccgLogo,
+      tags: ["Flutter", "Workout Logging", "Athlete Schedule", "Membership"],
       screenshots: [
         {
           id: "ccg-1",
@@ -716,6 +1004,8 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "ccg-guard",
+      type: "mobile",
+      framework: "Flutter",
       name: "CCG Guard",
       category: "Utility / Security",
       tagline: "High-Speed QR Verification & Organizer Event Access Control",
@@ -764,6 +1054,7 @@ export const PORTFOLIO_DATA = {
         "https://play.google.com/store/apps/details?id=com.ccg.athleticsguard&hl=en_IN",
       appStore: "https://apps.apple.com/us/app/ccg-guard-app/id6753932283",
       logo: ccgGuardLogo,
+      tags: ["Flutter", "Security Patrol", "QR Checkpoints", "Incident Reports"],
       screenshots: [
         {
           id: "guard-1",

@@ -4,7 +4,7 @@ export function StoreButton({ platform, href, label }) {
   if (!href || href === "#") return null;
 
   const isPlay = platform === "play";
-  const defaultLabel = isPlay ? "Play Store" : "App Store";
+  const defaultLabel = isPlay ? "Google Play" : "App Store";
 
   return (
     <a
@@ -13,7 +13,7 @@ export function StoreButton({ platform, href, label }) {
       rel="noreferrer"
       className="store-btn"
     >
-      {isPlay ? <PlayStoreIcon size={17} /> : <AppleIcon size={17} />}
+      {isPlay ? <PlayStoreIcon size={16} /> : <AppleIcon size={16} />}
       <span>{label || defaultLabel}</span>
     </a>
   );
